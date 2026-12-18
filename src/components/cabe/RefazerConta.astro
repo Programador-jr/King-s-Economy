@@ -1,0 +1,45 @@
+---
+// "Refaça a conta com os seus números": o leitor troca os valores e vê o veredito.
+import Caderno from '../ui/Caderno.astro';
+import Selo from '../ui/Selo.astro';
+import { numeroBr, reais } from '../../lib/formato.js';
+import { veredito, VEREDITOS } from '../../lib/calculos/veredito.js';
+interface Props { entra: number; contas: number; parcela: number; }
+const { entra, contas, parcela } = Astro.props;
+const sobra = entra - contas - parcela;
+const v = veredito(sobra, entra);
+---
+<h2 class="titulo-secao">Refaça a conta com os seus números</h2>
+<Caderno como="form" id="refazer" class="refazer">
+  <div class="lin"><label for="rf-entra">Quanto entra no mês (líquido)</label><input id="rf-entra" inputmode="decimal" value={numeroBr(entra)} /></div>
+  <div class="lin"><label for="rf-contas">Contas que já têm dono</label><input id="rf-contas" inputmode="decimal" value={numeroBr(contas)} /></div>
+  <div class="lin"><label for="rf-parcela">Parcela que você quer assumir</label><input id="rf-parcela" inputmode="decimal" value={numeroBr(parcela)} /></div>
+  <div class="total" aria-live="polite"><span data-saida="rotulo">{sobra >= 0 ? 'Sobra' : 'Falta'} depois da parcela</span><b data-saida="valor" style={`color:var(${sobra >= 0 ? '--destaque' : '--alta'})`}>{reais(Math.abs(sobra))}</b></div>
+  <div class="refazer__selos" data-saida="selo">
+    {Object.entries(VEREDITOS).map(([chave, item]) => <span data-veredito={chave} hidden={chave !== v}><Selo tom={item.tom as any}>{item.rotulo}</Selo></span>)}
+  </div>
+</Caderno>
+
+<script>
+  import { lerValor, reais } from '../../lib/formato.js';
+  import { veredito } from '../../lib/calculos/veredito.js';
+  const form = document.getElementById('refazer');
+  if (form) {
+    form.addEventListener('input', () => {
+      const valor = (id) => lerValor(form.querySelector(`#${id}`).value);
+      const entra = valor('rf-entra');
+      const sobra = entra - valor('rf-contas') - valor('rf-parcela');
+      form.querySelector('[data-saida="rotulo"]').textContent = `${sobra >= 0 ? 'Sobra' : 'Falta'} depois da parcela`;
+      const saida = form.querySelector('[data-saida="valor"]');
+      saida.textContent = reais(Math.abs(sobra));
+      saida.style.color = sobra >= 0 ? 'var(--destaque)' : 'var(--alta)';
+      const atual = veredito(sobra, entra);
+      form.querySelectorAll('[data-veredito]').forEach((el) => { el.hidden = el.dataset.veredito !== atual; });
+    });
+  }
+</script>
+
+<style>
+  :global(.refazer) { max-width: 640px; }
+  .refazer__selos { margin-top: 12px; }
+</style>

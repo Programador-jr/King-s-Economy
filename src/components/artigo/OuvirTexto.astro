@@ -1,0 +1,29 @@
+---
+// Botão "Ouvir este texto": lê o artigo com a voz do próprio aparelho (Web Speech API, JavaScript puro).
+import Icone from '../ui/Icone.astro';
+---
+<button class="bt ouvir" type="button" data-ouvir aria-pressed="false"><Icone nome="volume-2" tamanho={16} /> <span>Ouvir este texto</span></button>
+<script>
+  const botao = document.querySelector('[data-ouvir]');
+  const texto = document.querySelector('article.texto');
+  if (botao && texto) {
+    if (!('speechSynthesis' in window)) {
+      botao.hidden = true;
+    } else {
+      const rotulo = botao.querySelector('span');
+      const parar = () => { speechSynthesis.cancel(); botao.setAttribute('aria-pressed', 'false'); rotulo.textContent = 'Ouvir este texto'; };
+      botao.addEventListener('click', () => {
+        if (speechSynthesis.speaking) return parar();
+        const fala = new SpeechSynthesisUtterance(texto.innerText);
+        fala.lang = 'pt-BR';
+        fala.onend = parar;
+        speechSynthesis.speak(fala);
+        botao.setAttribute('aria-pressed', 'true');
+        rotulo.textContent = 'Parar leitura';
+      });
+    }
+  }
+</script>
+<style>
+  .ouvir { width: 100%; justify-content: center; }
+</style>

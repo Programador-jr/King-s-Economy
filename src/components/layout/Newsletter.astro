@@ -1,0 +1,20 @@
+---
+// Inscrição na King's Newsletter.
+// O envio ainda não está ligado: falta definir com a King's Newsletter a rota de inscrição.
+---
+<section class="news" aria-labelledby="news-titulo">
+  <h2 id="news-titulo">Receba a King's Newsletter</h2>
+  <form onsubmit="return false">
+    <label class="sr-only" for="news-email">Seu e-mail</label>
+    <input id="news-email" type="email" autocomplete="email" placeholder="seu@email.com" required />
+    <button type="submit">Inscrever</button>
+  </form>
+</section>
+
+<style>
+  .news { margin: 44px 0 0; background: var(--destaque); color: #fff; border-radius: var(--raio); padding: 26px; display: flex; justify-content: space-between; gap: 18px; align-items: center; flex-wrap: wrap; }
+  h2 { font-family: var(--display); font-size: 24px; margin: 0; }
+  form { display: flex; gap: 8px; flex: 1; max-width: 400px; min-width: 0; }
+  input { border: 0; border-radius: var(--raio); padding: 11px 14px; font: inherit; flex: 1; min-width: 0; }
+  button { border: 1.5px solid #fff; background: transparent; color: #fff; border-radius: var(--raio); padding: 0 16px; font: 600 15px var(--sans); cursor: pointer; }
+</style>

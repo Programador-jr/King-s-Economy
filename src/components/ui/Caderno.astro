@@ -1,0 +1,32 @@
+---
+// Folha pautada com margem vermelha: a marca visual da King's Finance.
+// Linhas internas: <div class="lin">, <div class="lin lin--menos"> e <div class="total">.
+interface Props { titulo?: string; icone?: string; como?: 'div' | 'form'; id?: string; class?: string; }
+import Icone from './Icone.astro';
+const { titulo, icone, como = 'div', id, class: classe } = Astro.props;
+const Tag = como;
+---
+<Tag class:list={['caderno', classe]} id={id} {...(como === 'form' ? { onsubmit: 'return false' } : {})}>
+  {titulo && <h2 class="caderno__titulo">{icone && <Icone nome={icone as any} />}{titulo}</h2>}
+  <slot />
+</Tag>
+
+<style>
+  .caderno { background: var(--alto) repeating-linear-gradient(transparent 0 35px, var(--pauta) 35px 36px); border: var(--borda); border-radius: var(--raio); padding: 22px 24px 22px 52px; position: relative; box-shadow: var(--sombra-solida); }
+  .caderno::before { content: ""; position: absolute; left: 34px; top: 0; bottom: 0; border-left: 2px solid var(--margem); }
+  .caderno__titulo { font-family: var(--display); font-size: 20px; margin: 0 0 12px; display: flex; gap: 8px; align-items: center; }
+  .caderno :global(.lin) { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 36px; font-size: 15px; }
+  .caderno :global(.lin input[type="text"]), .caderno :global(.lin input[inputmode]) { width: 140px; text-align: right; font: 500 16px var(--mono); border: 0; border-bottom: var(--borda); background: transparent; padding: 2px 0; color: var(--tinta); }
+  .caderno :global(.lin b) { font: 500 16px var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .caderno :global(.lin--menos b) { color: var(--alta); }
+  .caderno :global(.total) { border-top: 2px solid var(--tinta); margin-top: 6px; padding-top: 8px; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .caderno :global(.total span) { font-weight: 600; }
+  .caderno :global(.total b) { font: 500 30px var(--mono); color: var(--destaque); white-space: nowrap; }
+  .caderno :global(.nota) { font-size: 12px; line-height: 1.5; color: var(--suave); margin: 12px 0 0; }
+  @media (max-width: 520px) {
+    .caderno { padding: 18px 16px 18px 40px; }
+    .caderno::before { left: 26px; }
+    .caderno :global(.lin input[inputmode]) { width: 112px; }
+    .caderno :global(.total b) { font-size: 24px; }
+  }
+</style>

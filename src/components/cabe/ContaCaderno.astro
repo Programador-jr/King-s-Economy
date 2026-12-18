@@ -1,0 +1,13 @@
+---
+// Lista de valores numa folha de caderno, com total.
+import Caderno from '../ui/Caderno.astro';
+import { reais } from '../../lib/formato.js';
+interface Props { linhas: { rotulo: string; valor: number | string; menos?: boolean }[]; total: { rotulo: string; valor: number | string }; nota?: string; }
+const { linhas, total, nota } = Astro.props;
+const mostrar = (v: number | string) => (typeof v === 'number' ? reais(v) : v);
+---
+<Caderno>
+  {linhas.map((l) => <div class:list={['lin', { 'lin--menos': l.menos }]}><span>{l.rotulo}</span><b>{l.menos ? '- ' : ''}{mostrar(l.valor)}</b></div>)}
+  <div class="total"><span>{total.rotulo}</span><b>{mostrar(total.valor)}</b></div>
+  {nota && <p class="nota">{nota}</p>}
+</Caderno>

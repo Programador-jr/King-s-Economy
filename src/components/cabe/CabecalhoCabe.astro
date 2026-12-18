@@ -1,0 +1,28 @@
+---
+// Abertura de um "Cabe no meu bolso?": pergunta, personagem e selos.
+import Icone from '../ui/Icone.astro';
+import Foto from '../ui/Foto.astro';
+import Selo from '../ui/Selo.astro';
+import Selos from '../ui/Selos.astro';
+interface Props { caso: any; }
+const { caso } = Astro.props;
+const ficha = [['Quem', caso.persona.quem], ['Trabalho', caso.persona.trabalho], ['Casa', caso.persona.casa], ['Cidade', caso.persona.cidade]];
+---
+<section class="cab">
+  <div>
+    <span class="serie"><Icone nome="wallet" tamanho={15} /> Cabe no meu bolso? · nº {String(caso.numero).padStart(2, '0')}</span>
+    <h1>{caso.titulo}</h1>
+    <dl class="persona">{ficha.map(([r, v]) => <div><dt>{r}</dt><dd>{v}</dd></div>)}</dl>
+    <Selos><Selo>{caso.faixa}</Selo><Selo icone="calendar-days">Regras de {caso.regras.ano}</Selo><Selo tom="ok">Fonte oficial</Selo></Selos>
+  </div>
+  <Foto descricao={caso.foto} proporcao="4 / 3" />
+</section>
+<style>
+  .cab { display: grid; grid-template-columns: 1.1fr 1fr; gap: 36px; align-items: center; padding: 24px 0 10px; }
+  h1 { font-family: var(--display); font-size: clamp(32px, 4.6vw, 52px); line-height: 1.04; letter-spacing: -.03em; margin: 10px 0 14px; }
+  .serie { display: inline-flex; gap: 8px; align-items: center; background: var(--tinta); color: #fff; border-radius: var(--raio); padding: 5px 10px; font: 600 13px var(--sans); }
+  .persona { display: grid; grid-template-columns: repeat(4, auto); gap: 4px 22px; justify-content: start; font-size: 15px; margin: 0 0 16px; }
+  dt { color: var(--suave); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
+  dd { margin: 0; }
+  @media (max-width: 900px) { .cab { grid-template-columns: 1fr; } .persona { grid-template-columns: 1fr 1fr; } }
+</style>

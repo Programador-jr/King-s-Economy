@@ -1,0 +1,14 @@
+---
+// Trilha de navegação ("Você está em").
+import { url } from '../../lib/url.js';
+interface Props { itens: { texto: string; caminho?: string }[]; }
+const { itens } = Astro.props;
+---
+<nav class="trilha" aria-label="Você está em">
+  <a href={url()}>Início</a>
+  {itens.map((i) => <><span aria-hidden="true">/</span>{i.caminho !== undefined ? <a href={url(i.caminho)}>{i.texto}</a> : <span aria-current="page">{i.texto}</span>}</>)}
+</nav>
+<style>
+  .trilha { font-size: 14px; color: var(--suave); padding: 14px 0 0; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .trilha a { color: var(--destaque); font-weight: 500; }
+</style>

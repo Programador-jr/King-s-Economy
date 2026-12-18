@@ -1,0 +1,19 @@
+---
+// Abertura de uma ferramenta.
+import Icone from '../ui/Icone.astro';
+import Selo from '../ui/Selo.astro';
+import Selos from '../ui/Selos.astro';
+interface Props { titulo: string; apoio: string; ano: number; }
+const { titulo, apoio, ano } = Astro.props;
+---
+<header class="cab">
+  <span class="mini"><Icone nome="calculator" tamanho={14} /> Ferramenta</span>
+  <h1>{titulo}</h1>
+  <p>{apoio}</p>
+  <Selos><Selo icone="calendar-days">Regras de {ano}</Selo><Selo tom="ok" icone="shield-check">Nada é salvo: a conta é feita no seu aparelho</Selo></Selos>
+</header>
+<style>
+  .cab { padding: 20px 0 18px; max-width: 760px; }
+  h1 { font-family: var(--display); font-size: clamp(32px, 4.6vw, 50px); line-height: 1.05; letter-spacing: -.03em; margin: 10px 0 12px; }
+  p { font-size: 19px; color: var(--suave); margin: 0 0 16px; }
+</style>

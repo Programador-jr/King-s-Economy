@@ -1,0 +1,21 @@
+---
+// Caixa de destaque dentro do texto. Tipos: padrao, lei (azul), alerta (vermelho), acao (escura).
+import Icone from './Icone.astro';
+interface Props { tipo?: 'padrao' | 'lei' | 'alerta' | 'acao'; titulo: string; icone?: string; }
+const icones = { padrao: 'lightbulb', lei: 'scale', alerta: 'triangle-alert', acao: 'arrow-right' };
+const { tipo = 'padrao', titulo, icone = icones[tipo] } = Astro.props;
+---
+<aside class:list={['caixa', `caixa--${tipo}`]}>
+  <h3><Icone nome={icone as any} />{titulo}</h3>
+  <slot />
+</aside>
+
+<style>
+  .caixa { border: var(--borda); border-radius: var(--raio); background: var(--alto); padding: 18px 20px; margin: 22px 0; }
+  .caixa h3 { font-family: var(--display); font-size: 19px; margin: 0 0 8px; display: flex; gap: 8px; align-items: center; }
+  .caixa :global(p:last-child), .caixa :global(ul:last-child) { margin-bottom: 0; }
+  .caixa--lei { border-color: var(--destaque); background: var(--destaque-claro); }
+  .caixa--alerta { border-color: var(--alta); background: var(--alta-claro); }
+  .caixa--acao { background: var(--tinta); border-color: var(--tinta); color: #fff; }
+  .caixa--acao :global(a) { color: #9cc0ec; }
+</style>

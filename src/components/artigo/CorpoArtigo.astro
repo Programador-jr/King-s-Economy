@@ -1,0 +1,20 @@
+---
+// Grade do artigo: texto à esquerda, coluna lateral fixa à direita.
+---
+<div class="corpo">
+  <article class="texto"><slot /></article>
+  <aside><div class="fixo"><slot name="lateral" /></div></aside>
+</div>
+<style>
+  .corpo { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; margin-top: 22px; }
+  .texto { max-width: 700px; }
+  .texto :global(h2) { font-family: var(--display); font-size: 27px; letter-spacing: -.02em; margin: 38px 0 10px; line-height: 1.15; scroll-margin-top: 16px; }
+  .texto :global(p) { margin: 0 0 16px; }
+  .texto :global(a) { color: var(--destaque); font-weight: 600; }
+  .fixo { position: sticky; top: 16px; display: flex; flex-direction: column; gap: 16px; }
+  @media (max-width: 900px) {
+    .corpo { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    aside { order: -1; }
+    .fixo { position: static; }
+  }
+</style>

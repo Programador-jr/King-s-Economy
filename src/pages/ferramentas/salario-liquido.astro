@@ -1,0 +1,39 @@
+---
+// Ferramenta: salário líquido.
+import Base from '../../layouts/Base.astro';
+import Trilha from '../../components/layout/Trilha.astro';
+import LinkEconomy from '../../components/layout/LinkEconomy.astro';
+import ListaFontes from '../../components/ui/ListaFontes.astro';
+import CabecalhoFerramenta from '../../components/ferramentas/CabecalhoFerramenta.astro';
+import CalculadoraSalario from '../../components/ferramentas/CalculadoraSalario.astro';
+import ComoCalculamos from '../../components/ferramentas/ComoCalculamos.astro';
+import PerguntasFrequentes from '../../components/ferramentas/PerguntasFrequentes.astro';
+import { regrasVigentes as regras } from '../../data/regras/2026.js';
+
+const perguntas = [
+  { pergunta: 'Por que o meu holerite tem outro valor?', resposta: 'Ele pode incluir horas extras, adicional noturno, faltas, adiantamento ou desconto de plano de saúde.' },
+  { pergunta: 'A tabela muda em 2027?', resposta: 'Sim. O salário mínimo e as faixas do INSS são atualizados todo ano. Esta ferramenta será revisada quando as regras de 2027 forem publicadas oficialmente.' },
+  { pergunta: 'E se eu ganho mais de R$ 5 mil?', resposta: 'Aí entra o cálculo do Imposto de Renda, com a redução gradual até R$ 7.350. Essa parte fica para a versão completa da ferramenta.' },
+];
+const fontes = [
+  { texto: regras.inss.fonte },
+  { texto: `${regras.impostoDeRenda.fonte}: isenção de IR até R$ 5.000 por mês` },
+  { texto: `${regras.valeTransporte.fonte}: vale-transporte` },
+];
+---
+<Base titulo="Calculadora de salário líquido" descricao={`Veja quanto do seu salário cai na conta, com o INSS faixa por faixa e as regras de ${regras.ano}.`}>
+  <Trilha itens={[{ texto: 'Ferramentas' }, { texto: 'Salário líquido' }]} />
+  <CabecalhoFerramenta titulo="Quanto do seu salário cai na conta?" apoio={`Digite o salário da carteira. A conta mostra cada desconto, faixa por faixa, com as regras de ${regras.ano}.`} ano={regras.ano} />
+  <CalculadoraSalario regras={regras} />
+  <div class="duas">
+    <ComoCalculamos regras={regras} />
+    <PerguntasFrequentes perguntas={perguntas} />
+  </div>
+  <h2 class="titulo-secao">Fontes</h2>
+  <ListaFontes fontes={fontes} />
+  <LinkEconomy pergunta="Por que o salário mínimo sobe todo ano?" complemento="explica o reajuste pelo INPC." />
+</Base>
+<style>
+  .duas { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin-top: 18px; }
+  @media (max-width: 900px) { .duas { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+</style>

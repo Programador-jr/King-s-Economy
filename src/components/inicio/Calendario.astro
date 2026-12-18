@@ -1,0 +1,15 @@
+---
+// Calendário do mês: pagamentos, prazos e reajustes.
+import Icone from '../ui/Icone.astro';
+import { calendario } from '../../data/inicio.js';
+---
+<section>
+  <h3><Icone nome="calendar-days" tamanho={18} /> Calendário</h3>
+  {calendario.itens.map((i) => <p><b>{i.data}</b> · {i.texto}</p>)}
+  <p class="aviso">{calendario.aviso}</p>
+</section>
+<style>
+  h3 { font-family: var(--display); font-size: 18px; margin: 0 0 10px; display: flex; gap: 8px; align-items: center; }
+  p { font-size: 14px; margin: 0 0 8px; }
+  .aviso { color: var(--suave); font-size: 12px; }
+</style>

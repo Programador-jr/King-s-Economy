@@ -1,0 +1,17 @@
+---
+// Atalhos "O que está acontecendo com você?".
+import Icone from '../ui/Icone.astro';
+import { url } from '../../lib/url.js';
+import { situacoes } from '../../data/inicio.js';
+---
+<nav class="situacoes" aria-label="O que está acontecendo com você?">
+  {situacoes.map((s) => <a href={url(s.caminho)}><Icone nome={s.icone as any} tamanho={22} />{s.texto}</a>)}
+</nav>
+<style>
+  .situacoes { border-top: var(--borda); border-bottom: var(--borda); display: grid; grid-template-columns: repeat(6, 1fr); }
+  a { padding: 16px 14px; border-right: 1px solid var(--linha); font-weight: 600; font-size: 15px; display: flex; flex-direction: column; gap: 8px; line-height: 1.25; }
+  a:last-child { border-right: 0; }
+  a :global(svg) { color: var(--destaque); }
+  a:hover { background: var(--destaque-claro); }
+  @media (max-width: 900px) { .situacoes { grid-template-columns: repeat(2, 1fr); } a { border-bottom: 1px solid var(--linha); } }
+</style>

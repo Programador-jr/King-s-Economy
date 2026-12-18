@@ -1,0 +1,17 @@
+---
+// Bloco numerado do "Cabe no meu bolso?": título à esquerda, conteúdo à direita.
+interface Props { numero: number; titulo: string; apoio?: string; }
+const { numero, titulo, apoio } = Astro.props;
+---
+<section class="bloco">
+  <header><span class="bloco__n">{numero}</span><h2>{titulo}</h2>{apoio && <p>{apoio}</p>}</header>
+  <div class="bloco__conteudo"><slot /></div>
+</section>
+<style>
+  .bloco { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 28px; padding: 30px 0; border-top: var(--borda); }
+  .bloco__n { font: 500 14px var(--mono); border: var(--borda); border-radius: 50%; width: 34px; height: 34px; display: grid; place-items: center; margin-bottom: 10px; background: var(--alto); }
+  h2 { font-family: var(--display); font-size: 22px; line-height: 1.15; margin: 0; }
+  p { color: var(--suave); font-size: 14px; margin: 6px 0 0; }
+  .bloco__conteudo :global(.caderno) { max-width: 560px; }
+  @media (max-width: 900px) { .bloco { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
+</style>

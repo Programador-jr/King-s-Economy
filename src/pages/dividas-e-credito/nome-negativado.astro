@@ -1,0 +1,94 @@
+---
+// Artigo: nome negativado. Cada bloco da página é um componente em src/components/artigo/.
+import Base from '../../layouts/Base.astro';
+import Trilha from '../../components/layout/Trilha.astro';
+import LinkEconomy from '../../components/layout/LinkEconomy.astro';
+import Caixa from '../../components/ui/Caixa.astro';
+import ListaFontes from '../../components/ui/ListaFontes.astro';
+import CabecalhoArtigo from '../../components/artigo/CabecalhoArtigo.astro';
+import CorpoArtigo from '../../components/artigo/CorpoArtigo.astro';
+import EmUmaFrase from '../../components/artigo/EmUmaFrase.astro';
+import TabelaOnde from '../../components/artigo/TabelaOnde.astro';
+import PassoAPasso from '../../components/artigo/PassoAPasso.astro';
+import OuvirTexto from '../../components/artigo/OuvirTexto.astro';
+import IndicePagina from '../../components/artigo/IndicePagina.astro';
+import AjudaRapida from '../../components/artigo/AjudaRapida.astro';
+import ContinueLendo from '../../components/artigo/ContinueLendo.astro';
+import AvisoCorrecao from '../../components/artigo/AvisoCorrecao.astro';
+
+const indice = [
+  { id: 'onde', texto: 'Onde cada dívida aparece' },
+  { id: 'passos', texto: 'Passo a passo no Registrato' },
+  { id: 'depois', texto: 'Encontrei as dívidas. E agora?' },
+  { id: 'fontes', texto: 'Fontes' },
+];
+const passos = [
+  { titulo: 'Tenha uma conta gov.br prata ou ouro', texto: 'É a mesma conta usada no Meu INSS e na Carteira de Trabalho Digital. Se a sua for bronze, dá para subir de nível pelo app gov.br.' },
+  { titulo: 'Entre no Registrato pelo site do Banco Central', texto: 'Procure por "Registrato" no site oficial do Banco Central (bcb.gov.br). Desconfie de links recebidos por mensagem.', imagem: 'tela de entrada do Registrato' },
+  { titulo: 'Peça o relatório de Empréstimos e Financiamentos', texto: 'Ele lista, por instituição, quanto você deve, o que está em dia e o que está atrasado.' },
+  { titulo: 'Anote: quem cobra, quanto e desde quando', texto: 'Use uma folha de papel ou a folha de dívidas para imprimir (em breve). Essa lista é o ponto de partida de qualquer renegociação.' },
+];
+const fontes = [
+  { texto: 'Banco Central do Brasil — Registrato (consultado em 18/12/2026)', link: 'https://www.bcb.gov.br/cidadaniafinanceira/registrato' },
+  { texto: 'Código de Defesa do Consumidor, Lei 8.078/1990, art. 43', link: 'https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm' },
+  { texto: 'Superior Tribunal de Justiça — Súmula 548' },
+];
+---
+<Base titulo="Nome negativado: como descobrir de graça o que você deve" descricao="Veja, sem pagar nada, quais dívidas estão no seu nome, com quem e desde quando: Registrato do Banco Central e birôs de crédito.">
+  <Trilha itens={[{ texto: 'Dívidas e Crédito' }, { texto: 'Nome negativado' }]} />
+  <CabecalhoArtigo
+    editoria="Dívidas e Crédito" icone="credit-card" formato="Passo a passo"
+    titulo="Nome negativado: como descobrir de graça o que você deve e para quem"
+    linhaFina="Antes de negociar, você precisa saber quem cobra, quanto e desde quando. Dá para ver isso sem pagar nada, pelo celular."
+    atualizado="18/12/2026" leitura={6} />
+
+  <CorpoArtigo>
+    <EmUmaFrase>o Registrato, do Banco Central, mostra de graça as dívidas que você tem com bancos e financeiras. As dívidas com lojas e contas de consumo aparecem nos birôs de crédito, que também têm consulta gratuita.</EmUmaFrase>
+
+    <h2 id="onde">Onde cada dívida aparece</h2>
+    <TabelaOnde cabecalho={['Tipo de dívida', 'Onde consultar']} linhas={[
+      ['Cartão de crédito, cheque especial, empréstimo, financiamento, consignado', 'Registrato (Banco Central), relatório de Empréstimos e Financiamentos'],
+      ['Crediário de loja, conta de luz, água, telefone, internet', 'Birôs de crédito: Serasa, SPC Brasil e Boa Vista (consulta gratuita no site ou app de cada um)'],
+    ]} />
+
+    <h2 id="passos">Passo a passo no Registrato</h2>
+    <PassoAPasso passos={passos} />
+
+    <Caixa tipo="lei" titulo="O que a lei garante">
+      <ul>
+        <li>Você deve ser <b>avisado por escrito</b> antes de ter o nome incluído em cadastro de inadimplentes (Código de Defesa do Consumidor, art. 43, § 2º).</li>
+        <li>A informação negativa pode ficar no cadastro por <b>no máximo 5 anos</b> (CDC, art. 43, § 1º).</li>
+        <li>Se houver erro, você pode <b>exigir a correção</b> (CDC, art. 43, § 3º).</li>
+        <li>Depois que você paga a dívida toda, o credor tem <b>5 dias úteis</b> para tirar o seu nome do cadastro (Súmula 548 do STJ).</li>
+      </ul>
+    </Caixa>
+
+    <Caixa tipo="alerta" titulo="Cuidado com golpes">
+      <p>Ninguém precisa cobrar para "limpar o seu nome". O Registrato e as consultas dos birôs são gratuitos. O Banco Central não liga nem manda link pedindo senha ou código.</p>
+    </Caixa>
+
+    <h2 id="depois">Encontrei as dívidas. E agora?</h2>
+    <p>Comece pelas dívidas com os juros mais altos, como o rotativo do cartão e o cheque especial. Veja se a sua dívida entra em algum programa de renegociação do governo e compare o valor final de cada proposta antes de aceitar.</p>
+
+    <Caixa tipo="acao" titulo="O que fazer agora">
+      <p>Separe 15 minutos hoje, entre no Registrato e anote as suas dívidas: quem cobra, quanto e desde quando.</p>
+    </Caixa>
+
+    <h2 id="fontes">Fontes</h2>
+    <ListaFontes fontes={fontes} />
+    <AvisoCorrecao />
+
+    <Fragment slot="lateral">
+      <OuvirTexto />
+      <IndicePagina itens={indice} />
+      <AjudaRapida itens={['Procon', 'Defensoria Pública', 'consumidor.gov.br', 'Registrato (Banco Central)']} />
+    </Fragment>
+  </CorpoArtigo>
+
+  <ContinueLendo itens={[
+    { editoria: 'Dívidas e Crédito', titulo: 'Rotativo do cartão: por que é a dívida mais cara' },
+    { editoria: 'Dívidas e Crédito', titulo: 'Desenrola: quem pode participar e cuidados' },
+    { editoria: 'Cabe no meu bolso?', titulo: 'A geladeira quebrou. Dá para comprar em 12 vezes?', caminho: 'cabe-no-meu-bolso/geladeira-12-vezes' },
+  ]} />
+  <LinkEconomy pergunta="Por que os juros estão tão altos?" complemento="explica a Selic." />
+</Base>

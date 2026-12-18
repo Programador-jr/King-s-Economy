@@ -1,0 +1,17 @@
+---
+// Veredito final do "Cabe no meu bolso?".
+import Selo from '../ui/Selo.astro';
+import { VEREDITOS } from '../../lib/calculos/veredito.js';
+interface Props { tipo: keyof typeof VEREDITOS; frase: string; }
+const { tipo, frase } = Astro.props;
+---
+<div class="veredito">
+  <Selo tom={VEREDITOS[tipo].tom as any} grande>{VEREDITOS[tipo].rotulo}</Selo>
+  <div><p class="veredito__frase">{frase}</p><slot /></div>
+</div>
+<style>
+  .veredito { border: 2px solid var(--tinta); border-radius: var(--raio); padding: 22px; background: var(--alto); display: flex; gap: 18px; align-items: flex-start; }
+  .veredito__frase { font-family: var(--display); font-size: 26px; line-height: 1.15; margin: 0 0 6px; }
+  .veredito :global(p) { margin: 0; }
+  @media (max-width: 900px) { .veredito { flex-direction: column; } }
+</style>

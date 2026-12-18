@@ -1,0 +1,26 @@
+---
+// Barra "Entra x Já tem dono": mostra quanto sobra ou falta no mês.
+import { reais } from '../../lib/formato.js';
+interface Props { entra: number; sai: number; }
+const { entra, sai } = Astro.props;
+const saldo = entra - sai;
+const maior = Math.max(entra, sai);
+const larguraEntra = (Math.min(entra, sai) / maior) * 100;
+---
+<h3 class="titulo">O que sobra (ou falta)</h3>
+<div class="barra" role="img" aria-label={`Entram ${reais(entra)} e saem ${reais(sai)}: ${saldo >= 0 ? 'sobram' : 'faltam'} ${reais(Math.abs(saldo))}`}>
+  <span class="barra__entra" style={`width:${larguraEntra}%`}>Entra {reais(entra)}</span>
+  <span class:list={['barra__resto', saldo >= 0 ? 'barra__resto--sobra' : 'barra__resto--falta']}></span>
+</div>
+<div class="legenda"><span>Contas do mês: {reais(sai)}</span><span class:list={[saldo >= 0 ? 'sobra' : 'falta']}>{saldo >= 0 ? 'Sobra' : 'Falta'} {reais(Math.abs(saldo))}</span></div>
+<style>
+  .titulo { font-family: var(--display); margin: 26px 0 6px; }
+  .barra { display: flex; height: 34px; border: var(--borda); border-radius: 4px; overflow: hidden; margin: 6px 0 8px; max-width: 640px; }
+  .barra__entra { background: var(--destaque); color: #fff; font: 500 13px var(--mono); display: flex; align-items: center; padding: 0 10px; white-space: nowrap; }
+  .barra__resto { flex: 1; }
+  .barra__resto--falta { background: repeating-linear-gradient(45deg, var(--alta) 0 6px, #cf4b3c 6px 12px); }
+  .barra__resto--sobra { background: var(--destaque-claro); }
+  .legenda { display: flex; justify-content: space-between; font-size: 13px; color: var(--suave); max-width: 640px; }
+  .falta { color: var(--alta); font-weight: 600; }
+  .sobra { color: var(--destaque); font-weight: 600; }
+</style>
