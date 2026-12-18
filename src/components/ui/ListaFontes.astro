@@ -1,0 +1,13 @@
+---
+// Lista de fontes no fim de cada conteúdo. Todo número publicado precisa de fonte e data.
+interface Props { fontes: { texto: string; link?: string }[]; }
+const { fontes } = Astro.props;
+---
+<ul class="fontes">
+  {fontes.map((f) => <li>{f.texto}{f.link && <> — <a href={f.link}>{new URL(f.link).hostname}</a></>}</li>)}
+</ul>
+<style>
+  .fontes { font-size: 14px; color: var(--suave); padding-left: 20px; }
+  .fontes li { margin-bottom: 6px; }
+  .fontes a { color: var(--destaque); }
+</style>

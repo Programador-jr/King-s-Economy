@@ -1,0 +1,24 @@
+{
+  "name": "kings-finance",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "King's Finance: educação financeira popular da família King's",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "start": "node server/index.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "@fontsource-variable/space-grotesk": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/ibm-plex-sans": "^5.3.1",
+    "@lucide/astro": "^1.94.0",
+    "astro": "^7.5.2",
+    "express": "^5.3.0"
+  }
+}

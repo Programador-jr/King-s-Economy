@@ -1,0 +1,30 @@
+---
+// Cabeçalho do site.
+import Icone from '../ui/Icone.astro';
+import { url } from '../../lib/url.js';
+
+const links = [
+  { texto: 'Editorias', href: url('#editorias') },
+  { texto: 'Cabe no meu bolso?', href: url('cabe-no-meu-bolso/geladeira-12-vezes') },
+  { texto: 'Ferramentas', href: url('ferramentas/salario-liquido') },
+  { texto: 'Seus Direitos', href: url('#editorias') },
+];
+---
+<div class="wrap"><header class="topo">
+  <a class="logo" href={url()}>King's <span>Finance</span></a>
+  <nav aria-label="Principal">{links.map((l) => <a href={l.href}>{l.texto}</a>)}</nav>
+  <div class="acoes">
+    <a class="bt acoes__buscar" href={url('#buscar')}><Icone nome="search" tamanho={16} /> Buscar</a>
+    <button class="bt bt--cheio" type="button" aria-label="Abrir menu"><Icone nome="menu" tamanho={16} /> Menu</button>
+  </div>
+</header></div>
+
+<style>
+  .topo { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; border-bottom: var(--borda); }
+  .logo { font-family: var(--display); font-weight: 700; font-size: 22px; letter-spacing: -.02em; white-space: nowrap; }
+  .logo span { color: var(--destaque); border-bottom: 3px solid var(--destaque); }
+  nav { display: flex; gap: 18px; font-size: 15px; font-weight: 500; color: var(--suave); }
+  nav a:hover { color: var(--tinta); }
+  .acoes { display: flex; gap: 10px; }
+  @media (max-width: 900px) { nav, .acoes__buscar { display: none; } }
+</style>

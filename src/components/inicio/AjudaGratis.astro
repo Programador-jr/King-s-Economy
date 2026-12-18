@@ -1,0 +1,14 @@
+---
+// Onde buscar ajuda gratuita.
+import Icone from '../ui/Icone.astro';
+import { ajudaGratis } from '../../data/inicio.js';
+---
+<section>
+  <h3><Icone nome="landmark" tamanho={18} /> Ajuda grátis</h3>
+  <ul>{ajudaGratis.map((a) => <li>{a}</li>)}</ul>
+</section>
+<style>
+  h3 { font-family: var(--display); font-size: 18px; margin: 0 0 10px; display: flex; gap: 8px; align-items: center; }
+  ul { padding-left: 18px; margin: 0; }
+  li { font-size: 14px; margin: 0 0 8px; }
+</style>

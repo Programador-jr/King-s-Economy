@@ -1,0 +1,11 @@
+---
+// Ponte com a King's Economy: "Por que isso está acontecendo?".
+import Icone from '../ui/Icone.astro';
+interface Props { pergunta: string; complemento: string; href?: string; }
+const { pergunta, complemento, href = 'https://kingsnewsletter.com/economy' } = Astro.props;
+---
+<p class="economy"><b>{pergunta}</b> A <a href={href}>King's Economy <Icone nome="arrow-right" tamanho={14} /></a> {complemento}</p>
+<style>
+  .economy { margin-top: 22px; font-size: 15px; }
+  a { color: var(--destaque); font-weight: 600; }
+</style>

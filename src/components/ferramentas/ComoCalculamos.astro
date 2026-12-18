@@ -1,0 +1,15 @@
+---
+// Explicação da conta da calculadora de salário.
+import Caixa from '../ui/Caixa.astro';
+import { percentual } from '../../lib/formato.js';
+interface Props { regras: any; }
+const { regras } = Astro.props;
+---
+<section>
+  <h2 class="titulo-secao">Como calculamos</h2>
+  <p>O INSS é <b>progressivo</b>: cada alíquota vale só para a parte do salário que está dentro da sua faixa. Ninguém paga {percentual(regras.inss.faixas.at(-1).aliquota)} sobre o salário inteiro.</p>
+  <p>O vale-transporte pode ser descontado em até <b>{percentual(regras.valeTransporte.percentualMaximo)} do salário-base</b>, e só de quem usa o benefício ({regras.valeTransporte.fonte}). Se a passagem custar menos que isso, o desconto é menor.</p>
+  <Caixa tipo="alerta" titulo="Esta conta é uma estimativa">
+    <p>Horas extras, adicionais, faltas e acordos coletivos mudam o valor. Em caso de dúvida, compare com o holerite ou procure o sindicato.</p>
+  </Caixa>
+</section>

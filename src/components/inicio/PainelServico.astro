@@ -1,0 +1,11 @@
+---
+// Faixa de serviço: calendário, alertas e ajuda grátis lado a lado.
+import Calendario from './Calendario.astro';
+import Alertas from './Alertas.astro';
+import AjudaGratis from './AjudaGratis.astro';
+---
+<div class="painel"><Calendario /><Alertas /><AjudaGratis /></div>
+<style>
+  .painel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 44px; padding-top: 24px; border-top: var(--borda); }
+  @media (max-width: 900px) { .painel { grid-template-columns: 1fr; } }
+</style>

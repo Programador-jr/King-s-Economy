@@ -1,0 +1,12 @@
+---
+// Onde buscar ajuda grátis, com o motivo de procurar cada serviço.
+import Icone from '../ui/Icone.astro';
+interface Props { itens: { nome: string; motivo: string; icone: string }[]; }
+const { itens } = Astro.props;
+---
+<ul class="ajuda">{itens.map((i) => <li><Icone nome={i.icone as any} /><span><b>{i.nome}</b> — {i.motivo}</span></li>)}</ul>
+<style>
+  .ajuda { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; }
+  li { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; }
+  @media (max-width: 900px) { .ajuda { grid-template-columns: 1fr; } }
+</style>

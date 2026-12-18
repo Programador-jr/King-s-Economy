@@ -1,0 +1,15 @@
+/* Estilos globais: só o que vale para o site inteiro. Cada seção tem o próprio estilo no seu componente. */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--papel); color: var(--tinta); font: 17px/1.65 var(--sans); }
+a { color: inherit; text-decoration: none; }
+svg { flex: none; vertical-align: -4px; }
+img { max-width: 100%; height: auto; }
+.wrap { max-width: var(--largura); margin: 0 auto; padding: 0 20px; }
+.mini { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; font-weight: 600; color: var(--suave); }
+.titulo-secao { font-family: var(--display); font-size: 28px; letter-spacing: -.02em; line-height: 1.15; margin: 44px 0 16px; }
+.titulo-secao small { display: block; font: 400 15px var(--sans); color: var(--suave); letter-spacing: 0; }
+.bt { display: inline-flex; gap: 6px; align-items: center; border: var(--borda); border-radius: 8px; padding: 7px 12px; font: 600 14px var(--sans); background: var(--alto); color: var(--tinta); cursor: pointer; }
+.bt--cheio { background: var(--tinta); color: #fff; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: 3px solid var(--destaque); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }

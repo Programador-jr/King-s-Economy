@@ -1,0 +1,20 @@
+---
+// Selo com ícone e texto. Tons: ok (azul), aperto (âmbar), nao (vermelho), neutro.
+import Icone from './Icone.astro';
+
+interface Props { tom?: 'ok' | 'aperto' | 'nao' | 'neutro'; icone?: string; grande?: boolean; }
+const padrao = { ok: 'circle-check', aperto: 'circle-alert', nao: 'circle-x', neutro: undefined };
+const { tom = 'neutro', icone = padrao[tom], grande = false } = Astro.props;
+---
+<span class:list={['selo', `selo--${tom}`, { 'selo--grande': grande }]}>
+  {icone && <Icone nome={icone as any} tamanho={grande ? 18 : 15} />}<slot />
+</span>
+
+<style>
+  .selo { display: inline-flex; gap: 6px; align-items: center; white-space: nowrap; font-weight: 600; font-size: 14px; line-height: 1.3; border-radius: var(--raio); padding: 5px 10px; border: 1.5px solid; }
+  .selo--grande { font-size: 16px; padding: 7px 12px; }
+  .selo--ok { color: var(--destaque); background: var(--destaque-claro); }
+  .selo--aperto { color: var(--ambar); background: var(--ambar-claro); }
+  .selo--nao { color: var(--alta); background: var(--alta-claro); }
+  .selo--neutro { color: var(--suave); background: var(--alto); border-color: var(--linha); }
+</style>

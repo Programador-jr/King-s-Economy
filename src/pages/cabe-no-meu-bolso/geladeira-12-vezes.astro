@@ -1,0 +1,89 @@
+---
+// "Cabe no meu bolso?" nº 01. Os números vêm de src/data/cabe/geladeira.js; cada bloco é um componente.
+import Base from '../../layouts/Base.astro';
+import Trilha from '../../components/layout/Trilha.astro';
+import LinkEconomy from '../../components/layout/LinkEconomy.astro';
+import Caixa from '../../components/ui/Caixa.astro';
+import ListaFontes from '../../components/ui/ListaFontes.astro';
+import CabecalhoCabe from '../../components/cabe/CabecalhoCabe.astro';
+import Bloco from '../../components/cabe/Bloco.astro';
+import ContaCaderno from '../../components/cabe/ContaCaderno.astro';
+import BarraSaldo from '../../components/cabe/BarraSaldo.astro';
+import Caminhos from '../../components/cabe/Caminhos.astro';
+import ListaAjuda from '../../components/cabe/ListaAjuda.astro';
+import Veredito from '../../components/cabe/Veredito.astro';
+import RefazerConta from '../../components/cabe/RefazerConta.astro';
+import { geladeira as caso } from '../../data/cabe/geladeira.js';
+import { reais, percentual } from '../../lib/formato.js';
+
+const { entra, decisao } = caso;
+const ajuda = [
+  { nome: 'Procon', motivo: 'se a loja recusar a troca ou a garantia', icone: 'scale' },
+  { nome: 'Defensoria Pública', motivo: 'orientação jurídica gratuita', icone: 'landmark' },
+  { nome: 'CRAS', motivo: 'Tarifa Social de energia e outros benefícios', icone: 'house' },
+  { nome: 'consumidor.gov.br', motivo: 'reclamação direta contra a empresa', icone: 'file-text' },
+];
+---
+<Base titulo="Cabe no meu bolso? A geladeira quebrou" descricao={caso.titulo}>
+  <Trilha itens={[{ texto: 'Cabe no meu bolso?' }, { texto: 'Geladeira em 12 vezes' }]} />
+  <CabecalhoCabe caso={caso} />
+
+  <Bloco numero={1} titulo="Quanto entra" apoio="Salário da carteira, menos os descontos obrigatórios.">
+    <ContaCaderno
+      linhas={[
+        { rotulo: 'Salário bruto', valor: entra.bruto },
+        { rotulo: `INSS (${percentual(caso.regras.inss.faixas[0].aliquota)})`, valor: entra.inss.total, menos: true },
+        { rotulo: 'Vale-transporte (6%)', valor: entra.valeTransporte, menos: true },
+        { rotulo: 'Imposto de Renda', valor: 'isento' },
+      ]}
+      total={{ rotulo: 'Cai na conta', valor: entra.liquido }}
+      nota={`Regras de ${caso.regras.ano}. Confira a conta com o seu salário na calculadora de salário líquido.`} />
+  </Bloco>
+
+  <Bloco numero={2} titulo="O que já tem dono" apoio="Contas fixas do mês, antes de qualquer compra nova.">
+    <ContaCaderno linhas={caso.contas} total={{ rotulo: 'Total', valor: caso.totalContas }} />
+    <BarraSaldo entra={entra.liquido} sai={caso.totalContas} />
+  </Bloco>
+
+  <Bloco numero={3} titulo="A decisão" apoio="A loja oferece a geladeira nova em 12 vezes sem entrada.">
+    <ContaCaderno
+      linhas={[
+        { rotulo: 'Preço à vista', valor: decisao.aVista },
+        { rotulo: `${decisao.parcelas} parcelas de`, valor: decisao.parcela },
+        { rotulo: 'Total no crediário', valor: decisao.totalParcelado },
+      ]}
+      total={{ rotulo: 'Juros pagos', valor: decisao.juros }}
+      nota={`Juros embutidos de cerca de ${percentual(Math.round(decisao.taxaMensal * 1000) / 1000)} ao mês (${percentual(Math.round(decisao.taxaAnual * 100) / 100)} ao ano). "Sem juros" só vale quando o total parcelado é igual ao preço à vista.`} />
+  </Bloco>
+
+  <Bloco numero={4} titulo="Os caminhos" apoio="Do mais seguro ao mais arriscado.">
+    <Caminhos caminhos={caso.caminhos} />
+  </Bloco>
+
+  <Bloco numero={5} titulo="O que a lei garante">
+    <Caixa tipo="lei" titulo="Seus direitos nessa compra">
+      <ul>
+        <li>Produto usado ou recondicionado também tem garantia: <b>90 dias</b> para reclamar de defeito (CDC, art. 26, II).</li>
+        <li>Comprou pela internet ou por telefone? Você tem <b>7 dias</b> para desistir (CDC, art. 49).</li>
+        <li>No crediário, a loja deve informar <b>o preço à vista, os juros e o total</b> antes da compra (CDC, art. 52).</li>
+      </ul>
+    </Caixa>
+    <Caixa tipo="alerta" titulo="Cuidado">
+      <p>Desconfie de "geladeira barata" em anúncio de rede social com pagamento antecipado por Pix. Prefira lojas com endereço e nota fiscal.</p>
+    </Caixa>
+  </Bloco>
+
+  <Bloco numero={6} titulo="Onde buscar ajuda grátis">
+    <ListaAjuda itens={ajuda} />
+  </Bloco>
+
+  <Veredito tipo="nao-cabe" frase="No crediário, não cabe.">
+    <p>A parcela de {reais(decisao.parcela)} aumenta o buraco do mês. A saída mais segura é a geladeira usada com garantia, paga com a 2ª parcela do 13º: cabe com aperto.</p>
+  </Veredito>
+
+  <RefazerConta entra={entra.liquido} contas={caso.totalContas} parcela={decisao.parcela} />
+
+  <h2 class="titulo-secao">Fontes</h2>
+  <ListaFontes fontes={caso.fontes} />
+  <LinkEconomy pergunta="Por que o crediário cobra tanto?" complemento="explica a Selic e o custo do crédito." />
+</Base>

@@ -1,0 +1,36 @@
+---
+// Destaque do "Cabe no meu bolso?" mais recente.
+import Foto from '../ui/Foto.astro';
+import Selo from '../ui/Selo.astro';
+import Selos from '../ui/Selos.astro';
+import { url } from '../../lib/url.js';
+import { reais } from '../../lib/formato.js';
+import { geladeira as caso } from '../../data/cabe/geladeira.js';
+---
+<h2 class="titulo-secao">Cabe no meu bolso?<small>Situações reais, com a conta feita a partir do salário líquido.</small></h2>
+<article class="destaque">
+  <Foto descricao={caso.foto} proporcao="auto" />
+  <div class="destaque__texto">
+    <span class="mini">{caso.faixa} · {caso.persona.cidade}</span>
+    <h3><a href={url(`cabe-no-meu-bolso/${caso.slug}`)}>{caso.tituloCurto}</a></h3>
+    <ol class="passos">
+      <li>Salário líquido<b>{reais(caso.entra.liquido)}</b></li>
+      <li>Contas que já têm dono<b>{reais(caso.totalContas)}</b></li>
+      <li>Parcela do crediário<b>{reais(caso.decisao.parcela)}</b></li>
+      <li>Juros no total<b>{reais(caso.decisao.juros)}</b></li>
+    </ol>
+    <Selos><Selo tom="nao">Não cabe no crediário</Selo><Selo tom="aperto">Usada com garantia: cabe com aperto</Selo></Selos>
+  </div>
+</article>
+<style>
+  .destaque { display: grid; grid-template-columns: 1fr 1.2fr; border: var(--borda); border-radius: var(--raio); overflow: hidden; background: var(--alto); }
+  .destaque :global(.foto) { border: 0; border-radius: 0; min-height: 300px; height: 100%; }
+  .destaque__texto { padding: 24px; }
+  h3 { font-family: var(--display); font-size: 26px; line-height: 1.12; margin: 8px 0 16px; }
+  h3 a:hover { color: var(--destaque); }
+  .passos { counter-reset: p; list-style: none; padding: 0; margin: 0 0 16px; }
+  .passos li { counter-increment: p; display: flex; gap: 12px; align-items: baseline; padding: 7px 0; border-bottom: 1px dashed var(--linha); font-size: 15px; }
+  .passos li::before { content: counter(p); font: 500 13px var(--mono); width: 24px; height: 24px; border: var(--borda); border-radius: 50%; display: inline-grid; place-items: center; flex: none; }
+  .passos b { margin-left: auto; font: 500 15px var(--mono); }
+  @media (max-width: 900px) { .destaque { grid-template-columns: 1fr; } .destaque :global(.foto) { min-height: 180px; } }
+</style>

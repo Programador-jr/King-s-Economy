@@ -1,0 +1,14 @@
+---
+// Perguntas frequentes em sanfona (<details>, sem JavaScript).
+interface Props { perguntas: { pergunta: string; resposta: string }[]; }
+const { perguntas } = Astro.props;
+---
+<section>
+  <h2 class="titulo-secao">Perguntas frequentes</h2>
+  {perguntas.map((p) => <details><summary>{p.pergunta}</summary><p>{p.resposta}</p></details>)}
+</section>
+<style>
+  details { border: var(--borda); border-radius: var(--raio); background: var(--alto); margin-bottom: 10px; }
+  summary { cursor: pointer; padding: 12px 16px; font-weight: 600; }
+  details p { margin: 0; padding: 0 16px 14px; }
+</style>

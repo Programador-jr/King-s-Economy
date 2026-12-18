@@ -1,0 +1,11 @@
+---
+// Lembrete lateral de onde buscar ajuda gratuita.
+interface Props { itens: string[]; }
+const { itens } = Astro.props;
+---
+<div class="ajuda-rapida"><b>Ajuda grátis</b>{itens.join(' · ')}</div>
+<style>
+  .ajuda-rapida { border: var(--borda); border-radius: var(--raio); padding: 16px; background: var(--alto) repeating-linear-gradient(transparent 0 31px, var(--pauta) 31px 32px); font-size: 15px; }
+  b { font-family: var(--display); display: block; margin-bottom: 6px; }
+  @media (max-width: 900px) { .ajuda-rapida { display: none; } }
+</style>

@@ -1,0 +1,20 @@
+---
+// "Continue lendo": próximos conteúdos. Itens sem caminho aparecem como "em breve".
+import { url } from '../../lib/url.js';
+interface Props { itens: { editoria: string; titulo: string; caminho?: string }[]; }
+const { itens } = Astro.props;
+---
+<h2 class="titulo-secao">Continue lendo</h2>
+<div class="relacionados">
+  {itens.map((i) => i.caminho
+    ? <a class="rel" href={url(i.caminho)}><span class="mini">{i.editoria}</span><b>{i.titulo}</b></a>
+    : <div class="rel rel--breve"><span class="mini">{i.editoria} · em breve</span><b>{i.titulo}</b></div>)}
+</div>
+<style>
+  .relacionados { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .rel { border: var(--borda); border-radius: var(--raio); background: var(--alto); padding: 16px; display: flex; flex-direction: column; gap: 6px; }
+  a.rel:hover { box-shadow: var(--sombra-solida); }
+  .rel b { font-family: var(--display); font-size: 18px; line-height: 1.2; }
+  .rel--breve { border-style: dashed; color: var(--suave); }
+  @media (max-width: 900px) { .relacionados { grid-template-columns: 1fr; } }
+</style>

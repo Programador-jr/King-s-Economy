@@ -1,0 +1,117 @@
+---
+// Calculadora de salário líquido: formulário em folha de caderno + placar + INSS faixa por faixa.
+// Os valores iniciais são calculados no build com a mesma função que roda no navegador.
+import Caderno from '../ui/Caderno.astro';
+import Icone from '../ui/Icone.astro';
+import { url } from '../../lib/url.js';
+import { calcularSalarioLiquido } from '../../lib/calculos/salario.js';
+import { reais, numeroBr, percentual } from '../../lib/formato.js';
+interface Props { regras: any; brutoInicial?: number; }
+const { regras, brutoInicial = 2000 } = Astro.props;
+const r = calcularSalarioLiquido({ bruto: brutoInicial, usaValeTransporte: true, regras });
+const limiteIr = regras.impostoDeRenda.limiteIsencaoMensal;
+---
+<section class="app" data-calculadora-salario>
+  <Caderno como="form" titulo="Seus dados" icone="receipt">
+    <div class="lin"><label for="cs-bruto">Salário bruto (R$)</label><input id="cs-bruto" inputmode="decimal" value={numeroBr(brutoInicial)} /></div>
+    <label class="chk"><input id="cs-vt" type="checkbox" checked /> Uso vale-transporte</label>
+    <div class="lin"><label for="cs-outros">Outros descontos <span class="opc">(pensão, plano, sindicato)</span></label><input id="cs-outros" inputmode="decimal" value="0,00" /></div>
+    <div class="lin"><span>Imposto de Renda</span><b data-saida="ir">isento</b></div>
+    <p class="nota">Quem ganha até {reais(limiteIr)} por mês está isento de IR desde janeiro de 2026 ({regras.impostoDeRenda.fonte}).</p>
+  </Caderno>
+
+  <div class="resultado" aria-live="polite">
+    <div class="placar">
+      <small>Salário líquido</small>
+      <b data-saida="liquido">{reais(r.liquido)}</b>
+      <span data-saida="percentual">Você recebe {Math.round((r.liquido / r.bruto) * 100)}% do salário bruto.</span>
+    </div>
+    <div class="detalhe">
+      <div class="rolagem">
+        <table class="faixas">
+          <thead><tr><th scope="col">INSS por faixa</th><th scope="col">Alíquota</th><th scope="col">Desconto</th></tr></thead>
+          <tbody data-saida="faixas">
+            {r.inss.porFaixa.map((f) => (
+              <tr class:list={{ zero: f.base === 0 }}><td>{reais(f.de)} a {reais(f.ate)}</td><td>{percentual(f.aliquota)}</td><td>{reais(f.valor)}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div class="lin"><span>Total de INSS</span><b data-saida="inss">- {reais(r.inss.total)}</b></div>
+      <div class="lin"><span>Vale-transporte</span><b data-saida="vt">- {reais(r.valeTransporte)}</b></div>
+      <div class="lin"><span>Outros descontos</span><b data-saida="outros">- {reais(0)}</b></div>
+      <div class="acoes">
+        <button class="bt" type="button" data-imprimir><Icone nome="printer" tamanho={16} /> Imprimir</button>
+        <a class="bt" href={url('cabe-no-meu-bolso/geladeira-12-vezes')}><Icone nome="wallet" tamanho={16} /> Ver se uma compra cabe <Icone nome="arrow-right" tamanho={14} /></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { regrasVigentes as regras } from '../../data/regras/2026.js';
+  import { calcularSalarioLiquido } from '../../lib/calculos/salario.js';
+  import { lerValor, reais, percentual } from '../../lib/formato.js';
+
+  const raiz = document.querySelector('[data-calculadora-salario]');
+  if (raiz) {
+    const campo = (id) => raiz.querySelector(`#${id}`);
+    const saida = (nome) => raiz.querySelector(`[data-saida="${nome}"]`);
+
+    const linhaFaixa = (f) => {
+      const tr = document.createElement('tr');
+      if (f.base === 0) tr.className = 'zero';
+      for (const texto of [`${reais(f.de)} a ${reais(f.ate)}`, percentual(f.aliquota), reais(f.valor)]) {
+        const td = document.createElement('td');
+        td.textContent = texto;
+        tr.append(td);
+      }
+      return tr;
+    };
+
+    const atualizar = () => {
+      const outros = lerValor(campo('cs-outros').value);
+      const r = calcularSalarioLiquido({ bruto: lerValor(campo('cs-bruto').value), usaValeTransporte: campo('cs-vt').checked, outrosDescontos: outros, regras });
+      saida('faixas').replaceChildren(...r.inss.porFaixa.map(linhaFaixa));
+      saida('inss').textContent = `- ${reais(r.inss.total)}`;
+      saida('vt').textContent = `- ${reais(r.valeTransporte)}`;
+      saida('outros').textContent = `- ${reais(outros)}`;
+      if (r.liquido === null) {
+        saida('ir').textContent = 'entra na conta';
+        saida('liquido').textContent = '—';
+        saida('percentual').textContent = 'Acima de R$ 5 mil o Imposto de Renda entra na conta. Essa parte fica para a versão completa.';
+        return;
+      }
+      saida('ir').textContent = 'isento';
+      saida('liquido').textContent = reais(r.liquido);
+      saida('percentual').textContent = r.bruto ? `Você recebe ${Math.round((r.liquido / r.bruto) * 100)}% do salário bruto.` : '';
+    };
+
+    raiz.addEventListener('input', atualizar);
+    raiz.querySelector('[data-imprimir]')?.addEventListener('click', () => window.print());
+  }
+</script>
+
+<style>
+  .app { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 28px; align-items: start; }
+  .chk { display: flex; gap: 8px; align-items: center; min-height: 36px; font-size: 15px; }
+  .chk input { width: 18px; height: 18px; accent-color: var(--destaque); }
+  .opc { color: var(--suave); font-size: 13px; }
+  .resultado { border: var(--borda); border-radius: var(--raio); background: var(--alto); overflow: hidden; }
+  .placar { background: var(--destaque); color: #fff; padding: 20px 22px; display: flex; flex-direction: column; gap: 4px; }
+  .placar small { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; font-weight: 600; opacity: .85; }
+  .placar b { font: 500 clamp(36px, 6vw, 52px) var(--mono); line-height: 1.05; }
+  .placar span { font-size: 15px; }
+  .detalhe { padding: 18px 22px; }
+  .rolagem { overflow-x: auto; }
+  .faixas { width: 100%; border-collapse: collapse; font-size: 14px; margin-bottom: 8px; }
+  .faixas th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--suave); padding: 6px 4px; border-bottom: var(--borda); }
+  .faixas :global(td) { padding: 7px 4px; border-bottom: 1px dashed var(--linha); font-family: var(--mono); font-size: 13px; }
+  .faixas :global(td:last-child), .faixas th:last-child { text-align: right; }
+  .faixas :global(tr.zero) { color: var(--suave); opacity: .6; }
+  .detalhe .lin { display: flex; justify-content: space-between; min-height: 34px; align-items: center; font-size: 15px; }
+  .detalhe .lin b { font: 500 16px var(--mono); color: var(--alta); }
+  .acoes { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+  @media (max-width: 900px) { .app { grid-template-columns: minmax(0, 1fr); } }
+  @media print { .acoes { display: none; } }
+</style>

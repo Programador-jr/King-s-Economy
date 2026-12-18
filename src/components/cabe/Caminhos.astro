@@ -1,0 +1,31 @@
+---
+// Os três caminhos, do mais seguro ao mais arriscado, cada um com seu veredito.
+import Selo from '../ui/Selo.astro';
+import { reais } from '../../lib/formato.js';
+import { VEREDITOS } from '../../lib/calculos/veredito.js';
+interface Props { caminhos: any[]; }
+const { caminhos } = Astro.props;
+---
+<div class="caminhos">
+  {caminhos.map((c, i) => (
+    <article class:list={['caminho', { 'caminho--melhor': c.melhor }]}>
+      <span class="mini">Caminho {i + 1}</span>
+      <h3>{c.titulo}</h3>
+      <dl>{c.itens.map(([r, v]: [string, number | string]) => <><dt>{r}</dt><dd>{typeof v === 'number' ? reais(v) : v}</dd></>)}</dl>
+      <p>{c.texto}</p>
+      <Selo tom={VEREDITOS[c.veredito as keyof typeof VEREDITOS].tom as any}>{VEREDITOS[c.veredito as keyof typeof VEREDITOS].rotulo}</Selo>
+    </article>
+  ))}
+</div>
+<style>
+  .caminhos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .caminho { border: var(--borda); border-radius: var(--raio); background: var(--alto); padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+  .caminho--melhor { box-shadow: 6px 6px 0 var(--destaque); border-color: var(--destaque); }
+  h3 { font-family: var(--display); font-size: 18px; margin: 0; line-height: 1.2; }
+  dl { margin: 0; font-size: 14px; display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; }
+  dt { color: var(--suave); }
+  dd { margin: 0; font: 500 14px var(--mono); text-align: right; }
+  p { margin: 0; font-size: 14px; color: var(--suave); }
+  .caminho > :global(.selo) { align-self: flex-start; margin-top: auto; }
+  @media (max-width: 900px) { .caminhos { grid-template-columns: 1fr; } }
+</style>

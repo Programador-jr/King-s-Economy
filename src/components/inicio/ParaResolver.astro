@@ -1,0 +1,24 @@
+---
+// Lista "Para resolver hoje".
+import Icone from '../ui/Icone.astro';
+import { url } from '../../lib/url.js';
+import { paraResolver } from '../../data/inicio.js';
+---
+<h2 class="titulo-secao">Para resolver hoje</h2>
+<div class="lista">
+  {paraResolver.map((i) => (
+    <a class="item" href={url(i.caminho)}>
+      <span class="item__icone"><Icone nome={i.icone as any} tamanho={22} /></span>
+      <div><span class="mini">{i.editoria}</span><h3>{i.titulo}</h3><p>{i.resumo}</p></div>
+    </a>
+  ))}
+</div>
+<style>
+  .lista { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 36px; }
+  .item { display: flex; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--linha); }
+  .item__icone { width: 44px; height: 44px; border: var(--borda); border-radius: 8px; display: grid; place-items: center; flex: none; background: var(--alto); }
+  h3 { font-family: var(--display); font-size: 18px; margin: 0 0 2px; line-height: 1.2; }
+  .item:hover h3 { color: var(--destaque); }
+  p { margin: 0; color: var(--suave); font-size: 14px; }
+  @media (max-width: 900px) { .lista { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "redirects": [{ "source": "/", "destination": "/finance/", "permanent": false }],
+  "rewrites": [
+    { "source": "/finance", "destination": "/index.html" },
+    { "source": "/finance/:caminho*", "destination": "/:caminho*" }
+  ]
+}

@@ -1,0 +1,23 @@
+---
+// Lista numerada de passos, com linha tracejada ligando os números.
+import Foto from '../ui/Foto.astro';
+interface Props { passos: { titulo: string; texto: string; imagem?: string }[]; }
+const { passos } = Astro.props;
+---
+<ol class="passo">
+  {passos.map((p) => (
+    <li>
+      <b class="passo__t">{p.titulo}</b>
+      <span set:html={p.texto} />
+      {p.imagem && <div class="passo__tela"><Foto descricao={p.imagem} proporcao="16 / 8" /></div>}
+    </li>
+  ))}
+</ol>
+<style>
+  .passo { list-style: none; padding: 0; margin: 0; counter-reset: p; }
+  li { counter-increment: p; position: relative; padding: 0 0 22px 40px; border-left: 1.5px dashed var(--suave); margin-left: 17px; }
+  li:last-child { border-left-color: transparent; }
+  li::before { content: counter(p); position: absolute; left: -18px; top: -2px; width: 36px; height: 36px; border: var(--borda); background: var(--alto); border-radius: 50%; display: grid; place-items: center; font: 500 15px var(--mono); }
+  .passo__t { display: block; font-family: var(--display); font-size: 19px; margin-bottom: 4px; }
+  .passo__tela { margin-top: 10px; }
+</style>

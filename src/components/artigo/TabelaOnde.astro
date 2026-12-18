@@ -1,0 +1,17 @@
+---
+// Tabela de duas colunas (ex.: tipo de dívida x onde consultar).
+interface Props { cabecalho: [string, string]; linhas: [string, string][]; }
+const { cabecalho, linhas } = Astro.props;
+---
+<div class="rolagem">
+  <table class="tab">
+    <thead><tr><th scope="col">{cabecalho[0]}</th><th scope="col">{cabecalho[1]}</th></tr></thead>
+    <tbody>{linhas.map(([a, b]) => <tr><td>{a}</td><td>{b}</td></tr>)}</tbody>
+  </table>
+</div>
+<style>
+  .rolagem { overflow-x: auto; }
+  .tab { width: 100%; border-collapse: collapse; font-size: 15px; margin: 6px 0 18px; background: var(--alto); border: var(--borda); }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--linha); vertical-align: top; }
+  th { background: var(--tinta); color: #fff; font-weight: 600; font-size: 14px; }
+</style>

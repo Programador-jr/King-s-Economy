@@ -1,0 +1,67 @@
+---
+// Abertura da página inicial: "Quanto sobra do seu salário?" com a conta do mês interativa.
+import Caderno from '../ui/Caderno.astro';
+import Selo from '../ui/Selo.astro';
+import Selos from '../ui/Selos.astro';
+import { regrasVigentes as regras } from '../../data/regras/2026.js';
+import { calcularSalarioLiquido } from '../../lib/calculos/salario.js';
+import { numeroBr, reais } from '../../lib/formato.js';
+
+// Valores iniciais já calculados no build, para a página funcionar mesmo antes do JavaScript.
+const brutoInicial = 2500;
+const contasIniciais = 1900;
+const inicial = calcularSalarioLiquido({ bruto: brutoInicial, usaValeTransporte: true, regras });
+const sobraInicial = inicial.liquido - contasIniciais;
+---
+<section class="abertura">
+  <div>
+    <span class="mini">Dinheiro de verdade, para a vida real</span>
+    <h1>Quanto <em>sobra</em> do seu salário no fim do mês?</h1>
+    <p class="abertura__texto">Coloque o seu salário e as contas fixas. A gente mostra a conta, sem julgamento, e o que fazer se ela não fechar.</p>
+    <Selos><Selo tom="ok">Cabe</Selo><Selo tom="aperto">Cabe com aperto</Selo><Selo tom="nao">Não cabe</Selo></Selos>
+  </div>
+
+  <Caderno como="form" titulo="A conta do mês" icone="receipt" id="conta-do-mes">
+    <div class="lin"><label for="cm-bruto">Salário bruto</label><input id="cm-bruto" inputmode="decimal" value={numeroBr(brutoInicial)} /></div>
+    <div class="lin lin--menos"><span>INSS (tabela {regras.ano})</span><b data-saida="inss">- {reais(inicial.inss.total)}</b></div>
+    <div class="lin lin--menos"><label><input id="cm-vt" type="checkbox" checked /> Vale-transporte (6%)</label><b data-saida="vt">- {reais(inicial.valeTransporte)}</b></div>
+    <div class="lin"><label for="cm-contas">Contas fixas</label><input id="cm-contas" inputmode="decimal" value={numeroBr(contasIniciais)} /></div>
+    <div class="total" aria-live="polite"><span data-saida="rotulo">{sobraInicial >= 0 ? 'Sobra' : 'Falta'}</span><b data-saida="saldo">{reais(Math.abs(sobraInicial))}</b></div>
+    <p class="nota">Regras de {regras.ano}. Rendas até R$ 5 mil são isentas de IR. Nada é salvo: a conta é feita no seu aparelho.</p>
+  </Caderno>
+</section>
+
+<script>
+  import { regrasVigentes as regras } from '../../data/regras/2026.js';
+  import { calcularSalarioLiquido } from '../../lib/calculos/salario.js';
+  import { lerValor, reais } from '../../lib/formato.js';
+
+  const form = document.getElementById('conta-do-mes');
+  if (form) {
+    const campo = (id) => form.querySelector(`#${id}`);
+    const saida = (nome) => form.querySelector(`[data-saida="${nome}"]`);
+    const atualizar = () => {
+      const r = calcularSalarioLiquido({ bruto: lerValor(campo('cm-bruto').value), usaValeTransporte: campo('cm-vt').checked, regras });
+      saida('inss').textContent = `- ${reais(r.inss.total)}`;
+      saida('vt').textContent = `- ${reais(r.valeTransporte)}`;
+      if (r.liquido === null) {
+        saida('rotulo').textContent = 'Acima de R$ 5 mil';
+        saida('saldo').textContent = 'ver IR';
+        return;
+      }
+      const sobra = r.liquido - lerValor(campo('cm-contas').value);
+      saida('rotulo').textContent = sobra >= 0 ? 'Sobra' : 'Falta';
+      saida('saldo').textContent = reais(Math.abs(sobra));
+      saida('saldo').style.color = sobra >= 0 ? 'var(--destaque)' : 'var(--alta)';
+    };
+    form.addEventListener('input', atualizar);
+  }
+</script>
+
+<style>
+  .abertura { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center; padding: 26px 0 40px; }
+  h1 { font-family: var(--display); font-size: clamp(34px, 5vw, 56px); line-height: 1.02; letter-spacing: -.03em; margin: 0 0 14px; }
+  h1 em { font-style: normal; color: var(--destaque); background: linear-gradient(transparent 62%, var(--destaque-claro) 62%); }
+  .abertura__texto { font-size: 18px; color: var(--suave); margin: 0 0 20px; max-width: 480px; }
+  @media (max-width: 900px) { .abertura { grid-template-columns: 1fr; } }
+</style>
