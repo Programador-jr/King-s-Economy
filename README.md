@@ -67,3 +67,11 @@ O servidor usa a variável `PORT` (padrão 3000), redireciona `/` para `/finance
 - Conteúdo, personagem e datas do calendário são **exemplos** para validar o design. Os números das regras de 2026 precisam ser conferidos nas publicações oficiais antes de ir ao ar, e revisados quando as regras de 2027 forem publicadas.
 - O formulário da newsletter ainda **não está ligado** a nenhum serviço de inscrição.
 - Links para páginas que ainda não existem aparecem como "em breve".
+
+## Deploy na Vercel
+
+O arquivo `vercel.json` já está pronto. Ele faz o build com `npm run build`, publica a pasta `dist/` e faz o site responder em `/finance`, com `/` redirecionando para `/finance/`.
+
+1. Em vercel.com, clique em **Add New > Project** e importe o repositório `Programador-jr/King-s-Economy`.
+2. Escolha a branch com o projeto e deixe as configurações como vêm do `vercel.json`.
+3. Clique em **Deploy**. O endereço fica `https://<projeto>.vercel.app/finance/`.
